@@ -18,7 +18,7 @@ export default function Home() {
         <div className="wrap hero-copy"><h1>Toronto cat grooming and behaviour help</h1><p className="lead">Sarah grooms cats in their own homes, and helps you fix litter box trouble, scratching and 4 am yowling.</p><div className="row"><Link className="btn" href="/book">Book grooming</Link><Link className="btn turq" href="/book?service=Behaviour%20consult">Book behaviour help</Link></div></div>
         <NapToggle /><HeroScene />
       </section>
-      <PhotoRibbon ids={["ollie", "sheldon", "harold", "cali", "boots", "cookie", "percy", "rumble", "eric-and-alex", "lili", "pearl", "neelo", "storm", "kitty-girl"]} />
+      <PhotoRibbon title="Real clients, real manes" ids={["fig", "shekamo", "sheldon", "pickles", "cali", "abby", "alexander-hamilton", "ollie", "daisy", "boots", "angus", "harold", "ginger", "percy", "minerva", "eric-and-alex", "butters", "rumble"]} />
 
       <section className="sec" aria-labelledby="svc"><div className="wrap">
         <div className="head"><h2 id="svc">Two ways Sarah can help</h2></div>
@@ -48,12 +48,6 @@ export default function Home() {
           <li><div className="play"><Cat pose="loaf" coat="black" /></div><h3>Stay in</h3><p>She comes to you with her kit. A bathroom is all the salon she needs.</p></li>
           <li><div className="play"><Cat pose="sit" coat="ginger" mood="happy" collar="#12b8a6" /></div><h3>Strut</h3><p>Nails take 5 to 10 minutes and a lion cut 30 to 60. Treats to follow.</p></li>
         </ol>
-      </div></section>
-
-      <section className="sec" aria-labelledby="cuts"><div className="wrap">
-        <div className="head"><h2 id="cuts">Real clients, real manes</h2></div>
-        <div className="wall">{["pickles", "shekamo", "fig", "abby", "ginger", "alexander-hamilton", "angus", "daisy", "butters", "minerva"].map((id) => <Pic key={id} id={id} sizes="(max-width: 700px) 60vw, 420px" />)}</div>
-        <p className="note"><Link href="/kitty-photos">See more cats</Link></p>
       </div></section>
 
       <section className="sec lotus" aria-labelledby="sarah"><div className="wrap duo">

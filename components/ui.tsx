@@ -73,11 +73,11 @@ export function Pic({ id, sizes = "(max-width: 700px) 60vw, 300px", caption = tr
 export const PhotoStrip = ({ ids }: { ids: string[] }) => <div className="strip">{ids.map((id) => <Pic key={id} id={id} />)}</div>;
 
 /** A slim row of client photos that drifts from right to left. The second set only makes the loop seamless. */
-export function PhotoRibbon({ ids }: { ids: string[] }) {
+export function PhotoRibbon({ title, ids }: { title: string; ids: string[] }) {
   return (
-    <section className="ribbon" aria-label="Cats Sarah has groomed"><div className="ribbon-track">
-      {[false, true].map((copy) => <ul key={String(copy)} aria-hidden={copy || undefined}>{ids.map((id) => { const p = photo(id); return <li key={id} style={{ aspectRatio: `${p.width} / ${p.height}` }}><Image {...p} alt={copy ? "" : p.alt} sizes="260px" /></li>; })}</ul>)}
-    </div></section>
+    <section className="ribbon" aria-labelledby="cats"><div className="wrap ribbon-head"><h2 id="cats">{title}</h2><Link href="/kitty-photos">See more cats</Link></div><div className="ribbon-view"><div className="ribbon-track">
+      {[false, true].map((copy) => <ul key={String(copy)} aria-hidden={copy || undefined}>{ids.map((id) => { const p = photo(id); return <li key={id} style={{ aspectRatio: `${p.width} / ${p.height}` }}><Image {...p} alt={copy ? "" : p.alt} sizes="340px" /><span className="tag">{nameOf(id)}</span></li>; })}</ul>)}
+    </div></div></section>
   );
 }
 
