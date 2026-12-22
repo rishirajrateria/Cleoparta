@@ -1,0 +1,148 @@
+import type { ArtName } from "@/components/cats";
+export type QA = { q: string; a: string };
+export type Service = {
+  slug: string; name: string; art: ArtName; tone: string; kind: "grooming" | "behaviour"; path: string;
+  /** Prices include HST, as published by Sarah on August 1, 2026. */
+  from: number; startsAt?: boolean; minutes: string; prices: { label: string; price: string }[];
+  short: string; h1: string; metaTitle: string; meta: string; answer: string;
+  goodFor: string[]; steps: { h: string; p: string }[]; know: { h: string; p: string }; faq: QA[]; photos: string[];
+};
+const g = (s: Omit<Service, "kind" | "path">): Service => ({ ...s, kind: "grooming", path: `/grooming/${s.slug}` });
+const b = (s: Omit<Service, "kind" | "path">): Service => ({ ...s, kind: "behaviour", path: `/behaviour-consults/${s.slug}` });
+
+export const services: Service[] = [
+  g({
+    slug: "lion-cut", name: "Lion cut", art: "lion", tone: "gold", from: 125, minutes: "30 to 60 minutes",
+    prices: [{ label: "Lion cut", price: "$125" }, { label: "Cut and nail trim", price: "$135" }, { label: "Cut and bath", price: "$180" }, { label: "Cut, bath and nail trim", price: "$190" }, { label: "Mats to remove", price: "add $5 and up" }],
+    short: "Short all over, with a full mane, boots and a tail pom.",
+    h1: "Lion cuts, done in your bathroom", metaTitle: "Lion Cut for Cats in Toronto, at Home from $125",
+    meta: "A lion cut for your cat at home in Toronto costs $125 with tax and takes 30 to 60 minutes. No carrier, no salon and no sedation.",
+    answer: "A lion cut trims a cat’s body fur short and leaves the head, feet and tail tip fluffy. At Cleopawtra it costs $125 with tax, takes 30 to 60 minutes and happens in your home.",
+    goodFor: ["Long coats that keep matting", "Hairballs", "Fur on every black sweater you own"],
+    steps: [{ h: "You choose the shape", p: "Classic lion, or keep the whole tail furry. That’s the most common request." }, { h: "Sarah clips, you hold", p: "Many cats let her do their back with no fuss. Tummies and arms need a second pair of hands." }, { h: "Breaks when needed", p: "Short pauses help most cats get through it calmly." }],
+    know: { h: "How long can the fur stay?", p: "Sarah’s standard is a 10 blade, and she can go two sizes longer. Beyond that the blade’s teeth sit far enough apart to catch thin cat skin, so she stops there. A shorter cut also lasts longer." },
+    faq: [{ q: "Will my cat’s fur grow back the same after a lion cut?", a: "Usually, yes. Once in a while the long guard hairs return faster than the undercoat, which looks thin and wispy. There’s no reliable way to predict it." }, { q: "Can a cat have a lion cut and a bath on the same day?", a: "Some can. Sarah does the cut first, sees how your cat is coping, then decides with you whether to go on to the bath." }],
+    photos: ["fig", "shekamo", "pickles", "minerva"],
+  }),
+  g({
+    slug: "nail-trim", name: "Nail trim", art: "nails", tone: "sky", from: 45, minutes: "5 to 10 minutes",
+    prices: [{ label: "One cat", price: "$45" }, { label: "Two cats, same home", price: "$80" }, { label: "Each extra cat", price: "$40" }, { label: "Trim and nail caps put on", price: "$60" }],
+    short: "Quick clips for one cat or the whole crew.",
+    h1: "Cat nail trims that come to you", metaTitle: "Cat Nail Trims at Home in Toronto, $45",
+    meta: "In-home cat nail trims in Toronto: $45 for one cat, $80 for two, tax included. Most take 5 to 10 minutes. Nail cap application is $60.",
+    answer: "An in-home cat nail trim costs $45 with tax for one cat or $80 for two in the same home. It usually takes 5 to 10 minutes.",
+    goodFor: ["Cats who vanish when the clippers appear", "Older cats whose nails curl under", "Saving the sofa without declawing"],
+    steps: [{ h: "Everyone stays put", p: "Your cat can stay on a favourite chair. No carrier needed." }, { h: "You’re on treats", p: "Sarah can do some cats solo. Nervous ones like a familiar person to pet them." }, { h: "Caps, if you like", p: "Bring your own soft nail caps in the right size and colour, and Sarah will put them on." }],
+    know: { h: "Please don’t declaw", p: "Declawing removes the last joint of every toe. Regular trims, nail caps and a post your cat likes protect furniture without surgery, and Sarah is happy to talk through all three." },
+    faq: [{ q: "Do you supply the soft nail caps?", a: "No. Sizes and colours vary too much to stock, so buy the set you like and Sarah will apply it with the trim for $60." }, { q: "Can I add a nail trim to another service?", a: "Yes. Adding one to a cut, bath, brushing, mat removal or sanitary trim brings the total up by $10." }],
+    photos: ["jake", "ollie", "frannie", "casper"],
+  }),
+  g({
+    slug: "bath", name: "Bath and blow-dry", art: "bath", tone: "turq", from: 120, minutes: "30 to 55 minutes",
+    prices: [{ label: "Bath, blow-dry and brush-out", price: "$120" }, { label: "Bath and nail trim", price: "$130" }, { label: "Mats to remove", price: "add $5 and up" }],
+    short: "Gentle shampoo, soft blow-dry, full brush-out.",
+    h1: "A cat bath you don’t have to give", metaTitle: "Cat Bath and Blow-Dry at Home in Toronto, $120",
+    meta: "Sarah bathes, blow-dries and brushes out your cat in your own bathroom in Toronto. $120 with tax, using hypoallergenic cat shampoo.",
+    answer: "A Cleopawtra cat bath costs $120 with tax and includes shampoo, a gentle blow-dry and a full brush-out. Short-haired cats take 30 to 45 minutes and long-haired cats 40 to 55, nails included.",
+    goodFor: ["Greasy or dusty coats", "Cats who’ve stopped keeping up their own fur", "A big shed before summer"],
+    steps: [{ h: "Clear the bathroom", p: "Move anything you’d like to keep dry. Most cats jump out of the tub at some point." }, { h: "Have a towel ready", p: "That’s all you supply. Sarah brings Earthbath hypoallergenic cat shampoo." }, { h: "Dry together", p: "An extra pair of hands makes the blow-dry faster and calmer." }],
+    know: { h: "Fleas? See your vet instead", p: "Sarah doesn’t offer flea baths. They clear only the adult fleas on your cat that day, while a vet’s treatment protects for about a month and catches the eggs that hatch later." },
+    faq: [{ q: "What shampoo do you use on cats?", a: "Earthbath Hypoallergenic Cat Shampoo. If your cat has a skin condition, check with your vet before booking a bath." }, { q: "Do I have to help with the bath?", a: "With a fully enclosed tub or shower Sarah can wash your cat alone, but drying always takes two people." }],
+    photos: ["cali", "neelo", "lili", "percy"],
+  }),
+  g({
+    slug: "mat-removal", name: "Mat removal", art: "mats", tone: "lotus", from: 80, startsAt: true, minutes: "15 minutes to 2 hours",
+    prices: [{ label: "Mat removal", price: "from $80" }, { label: "Mat removal and nail trim", price: "from $90" }],
+    short: "Painful knots shaved out safely, a little at a time.",
+    h1: "Matted cat? Let’s get those knots out", metaTitle: "Matted Cat Fur Removal in Toronto, from $80",
+    meta: "Matted cat in Toronto? Sarah safely shaves out mats at your home from $80 with tax. Learn when a few patches will do and when a full cut is kinder.",
+    answer: "Mat removal at home starts at $80 with tax and takes from 15 minutes to 2 hours, depending on how many mats there are and how tight they are. Most mats need shaving, because brushing them out hurts.",
+    goodFor: ["Knots behind the ears, on the hips or under the arms", "Senior cats who can’t reach their back", "A coat that feels like felt underneath"],
+    steps: [{ h: "Sarah checks the coat", p: "Mats often hide under fur that looks fine on top." }, { h: "Choose patches or a full cut", p: "A few mats can come out on their own. If they’re everywhere, a lion cut is usually kinder." }, { h: "Comfort comes first", p: "The mats go first. Tidying up happens only if your cat is still relaxed." }],
+    know: { h: "Please put the scissors down", p: "Cat skin is thin and lifts up into the mat, so it’s very easy to cut. Leave tight knots alone until they can be clipped out." },
+    faq: [{ q: "Can cat mats be brushed out?", a: "Only really loose knots. Large or tight ones pull on the skin, so Sarah shaves them instead." }, { q: "Why does my older cat keep matting?", a: "Stiff joints make it hard to twist and groom, so mats build up over the hips and back legs. Ask your vet about arthritis if the change is new." }],
+    photos: ["harry", "patsy", "milly", "kitty-girl"],
+  }),
+  g({
+    slug: "brushing", name: "Brush-out", art: "brush", tone: "sky", from: 80, minutes: "Depends on coat",
+    prices: [{ label: "Brushing", price: "$80" }, { label: "Brushing and nail trim", price: "$90" }],
+    short: "For cats who hate the brush, and people who’ve given up.",
+    h1: "Your cat hates brushing. Sarah doesn’t.", metaTitle: "Professional Cat Brushing at Home in Toronto, $80",
+    meta: "Professional in-home cat brushing in Toronto for $80 with tax. Lifts out loose undercoat before it mats, and saves you the battle.",
+    answer: "A professional brush-out costs $80 with tax, or $90 with a nail trim. It lifts out loose undercoat before it can tangle into mats, and there’s no bath or haircut involved.",
+    goodFor: ["Long-haired cats between cuts", "Heavy shedders", "Homes where only one person is allowed near the brush"],
+    steps: [{ h: "Start where they like it", p: "Chin, cheeks and shoulders come before anything ticklish." }, { h: "Work down to the undercoat", p: "That’s where dead fur hides and mats begin." }, { h: "Stop on a good note", p: "Sarah watches your cat’s mood, and you can call it a day whenever you like." }],
+    know: { h: "Would you rather do it yourself?", p: "Cats can learn to like brushing. A grooming desensitization plan teaches you how to build up to it with short sessions and good snacks." },
+    faq: [{ q: "Is a brush-out enough for a cat with mats?", a: "For one or two loose knots, maybe. Tight or widespread mats need to be shaved out, which is priced as mat removal." }, { q: "Do short-haired cats need brushing?", a: "Many keep themselves tidy. It’s worth booking if your cat is older, carries extra weight or sheds heavily, since those cats often need a hand." }],
+    photos: ["storm", "pearl", "harold", "lucy"],
+  }),
+  g({
+    slug: "sanitary-trim", name: "Sanitary trim", art: "sanitary", tone: "gold", from: 80, minutes: "Short visit",
+    prices: [{ label: "Sanitary trim", price: "$80" }, { label: "Sanitary trim and nail trim", price: "$90" }],
+    short: "A tidy-up for messy fur pants.",
+    h1: "A tidy-up for fluffy fur pants", metaTitle: "Cat Sanitary Trim at Home in Toronto, $80",
+    meta: "A cat sanitary trim clears the fur around the bottom so litter and mess don’t stick. Done at home in Toronto for $80 with tax.",
+    answer: "A sanitary trim shaves the fur just around your cat’s bottom, so litter and mess stop getting stuck. It costs $80 with tax, or $90 with a nail trim.",
+    goodFor: ["Long-haired cats with litter stuck behind", "Cats who can’t quite reach to clean", "Anyone tired of surprise bum baths"],
+    steps: [{ h: "A small area only", p: "The rest of the coat stays exactly as fluffy as it was." }, { h: "One holds, one clips", p: "You keep the front end happy while Sarah handles the other." }, { h: "Add it to anything", p: "It pairs well with a bath or a brush-out. Ask for a quote." }],
+    know: { h: "When to call the vet", p: "If the mess is new, or comes with diarrhea, straining or a sore bottom, see your vet first. A trim keeps things clean but won’t fix the cause." },
+    faq: [{ q: "Do short-haired cats need a sanitary trim?", a: "Rarely. It’s mainly for long, dense fur around the back legs and tail." }, { q: "Is a sanitary trim part of a lion cut?", a: "A lion cut already takes the body fur short. Tell Sarah if that area is a problem so she can pay it extra attention." }],
+    photos: ["butters", "belle", "polly", "helium"],
+  }),
+  b({
+    slug: "full-consult", name: "Behaviour consult", art: "behaviour", tone: "turq", from: 120, minutes: "60 minutes",
+    prices: [{ label: "First consult, 60 minutes", price: "$120" }, { label: "Follow-up, 30 minutes", price: "$65" }],
+    short: "Litter box, scratching, 4 am yowling and cat feuds.",
+    h1: "Find out what your cat is trying to tell you", metaTitle: "Cat Behaviour Consultant in Toronto, Virtual or In Person",
+    meta: "Book a 60-minute cat behaviour consult with Sarah Wendling for $120. Help with litter box avoidance, scratching, meowing, fear and fighting cats.",
+    answer: "A full cat behaviour consult is a 60-minute session, usually by video, for $120 with tax. You leave with a behaviour plan and handouts that suit your home, schedule and budget.",
+    goodFor: ["Going outside the litter box", "Scratching furniture", "Loud nights and early wake-ups", "Shy or fearful cats", "Cats who fight", "New pets or people at home"],
+    steps: [{ h: "Send the history", p: "A short form covers your cat, your home and what’s been going on." }, { h: "Talk it through", p: "Sarah offers a few options and you decide what’s realistic for you." }, { h: "Get it in writing", p: "A summary follows with next steps and links to anything you discussed." }],
+    know: { h: "Litter box trouble starts at the vet", p: "Bladder stones, crystals and infections can all look like bad behaviour. Have your vet rule them out first, because no training plan can fix a medical problem." },
+    faq: [{ q: "Why are cat behaviour consults done by video?", a: "Many cats act differently with a stranger in the room. Video lets Sarah see your cat being normal. In-person visits are possible when they’d help more." }, { q: "How long does it take to change a cat’s behaviour?", a: "Some problems settle quickly and others take months. It took Sarah a little over 10 months to get her own shy cat, Trixie, used to having her feet touched." }],
+    photos: ["trixie", "timbit-and-boo", "eric-and-alex", "boots"],
+  }),
+  b({
+    slug: "grooming-desensitization", name: "Grooming desensitization", art: "training", tone: "lotus", from: 120, minutes: "60 to 90 minutes",
+    prices: [{ label: "Session and personal plan", price: "$120" }, { label: "Follow-up, 30 minutes", price: "$65" }],
+    short: "Teach your cat that brushes and clippers are fine.",
+    h1: "Teach your cat to be okay with grooming", metaTitle: "Grooming Desensitization for Cats Who Hate It",
+    meta: "A step-by-step plan to help your cat accept brushing, nail trims and haircuts. 60 to 90 minutes with a groomer and behaviour consultant for $120.",
+    answer: "Grooming desensitization teaches your cat, in tiny steps, that brushes, clippers and handling lead to good things. The session runs 60 to 90 minutes, costs $120 with tax and comes with a plan written for your cat.",
+    goodFor: ["Cats who bite the brush", "Refused nail trims", "Making professional grooms less stressful"],
+    steps: [{ h: "Find the sticking point", p: "It might be the sound, the touch or just the sight of the tool." }, { h: "Learn the steps", p: "Sarah shows you how to pair each one with something your cat loves." }, { h: "Practise at your pace", p: "Move on only when your cat is ready." }],
+    know: { h: "Sarah does both jobs", p: "She has groomed cats since 2005 and holds a certificate in Feline Behaviour Science and Technology, so your plan is built around what a groom really involves." },
+    faq: [{ q: "Is this instead of a grooming appointment?", a: "No, it runs alongside. If your cat is matted now, get that sorted first, then train for the next time." }, { q: "Can an adult cat learn to accept nail trims?", a: "Yes, with patience. Short, regular practice works better than one long session." }],
+    photos: ["trixie", "sheldon", "mikey", "pumpkin"],
+  }),
+  b({
+    slug: "new-cat", name: "New cat session", art: "sitting", tone: "gold", from: 120, minutes: "60 minutes",
+    prices: [{ label: "Session, notes and handouts", price: "$120" }],
+    short: "First cat? Ask Sarah absolutely everything.",
+    h1: "First cat? Start here", metaTitle: "New Cat Owner Help: One-Hour Session with an Expert",
+    meta: "Getting your first cat? Spend an hour with Sarah on litter boxes, feeding, play, grooming and vet visits. $120 with notes and handouts.",
+    answer: "A new cat session is one hour of answers for first-time cat people, whether you’ve just adopted or are still deciding. It costs $120 with tax and includes notes and handouts.",
+    goodFor: ["Brand new cat parents", "People deciding if a cat suits them", "Families setting up before adoption day"],
+    steps: [{ h: "Set up the basics", p: "Where the litter box goes, how to look after it and what to feed." }, { h: "Plan the fun", p: "Play and enrichment that keep an indoor cat busy." }, { h: "Know the signs", p: "Everyday grooming, and when it’s time to see a vet." }],
+    know: { h: "One more box than cats", p: "It’s the usual rule for litter boxes: two for one cat, three for two. Put them where your cat can see who’s coming." },
+    faq: [{ q: "Should I book before or after I adopt?", a: "Either works. Before gives you time to set up, and after lets you talk about the cat you actually have." }, { q: "Can you help introduce a new cat to my other cat?", a: "Yes, but choose the full behaviour consult for that, so there’s time to plan the introduction properly." }],
+    photos: ["cookie", "precious", "lucas", "alberto"],
+  }),
+  b({
+    slug: "senior-cat-care", name: "Senior cat support", art: "senior", tone: "sky", from: 120, minutes: "60 to 90 minutes",
+    prices: [{ label: "First consult, 60 to 90 minutes", price: "$120" }, { label: "Follow-up, 30 minutes", price: "$65" }],
+    short: "Gentle help for older cats and the people who love them.",
+    h1: "Making life softer for your senior cat", metaTitle: "Senior and Palliative Cat Care Consults in Toronto",
+    meta: "Support for people caring for senior or palliative cats: easier medication, arthritis-friendly homes and quality of life. $120 for the first consult.",
+    answer: "A senior cat consult helps you make medication, moving around and daily comfort easier for an older or palliative cat. The first session is 60 to 90 minutes and costs $120 with tax.",
+    goodFor: ["Pills or fluids that turn into a struggle", "Cats with arthritis", "Thinking through quality of life"],
+    steps: [{ h: "Look at the day", p: "How your cat eats, rests, moves and gets to the litter box." }, { h: "Adjust the home", p: "Small changes such as steps, lower boxes and warm beds." }, { h: "Train for treatment", p: "Slow practice that makes handling and medicine less scary." }],
+    know: { h: "This isn’t medical advice", p: "These sessions cover behaviour and your home only. Your vet handles the medicine. For end-of-life care Sarah recommends Midtown Mobile Veterinary Hospice, which she has used for two of her own cats." },
+    faq: [{ q: "What are the signs of arthritis in an older cat?", a: "Look for less jumping, hesitating before a leap, bunny-hopping on stairs and a messier coat. Cats rarely limp or cry, so see your vet if you notice a change." }, { q: "Can a very old cat still be groomed?", a: "Yes, gently. Sarah removes what’s causing discomfort first and stops if your cat has had enough, even if the cut looks uneven." }],
+    photos: ["max", "angus", "ginger", "jiggs"],
+  }),
+];
+export const grooming = services.filter((s) => s.kind === "grooming");
+export const behaviour = services.filter((s) => s.kind === "behaviour");
+export const bySlug = (slug: string) => services.find((s) => s.slug === slug)!;
+export const bookable = services.map(({ name, art, from, startsAt, minutes, kind, tone }) => ({ name, art, from, startsAt, minutes, kind, tone }));
