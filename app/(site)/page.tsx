@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Cat, Paw } from "@/components/cats";
 import { HeroScene } from "@/components/hero-scene";
-import { BookCta, NapToggle, Pic, ServiceCard } from "@/components/ui";
+import { BookCta, NapToggle, PhotoRibbon, Pic, ServiceCard } from "@/components/ui";
 import { ZoneMap } from "@/components/zone-map";
 import { reviews } from "@/content/reviews";
 import { bySlug } from "@/content/services";
@@ -18,6 +18,7 @@ export default function Home() {
         <div className="wrap hero-copy"><h1>Toronto cat grooming that comes to you</h1><p className="lead">Sarah grooms cats, only cats, in their own homes. No carrier, no dogs, no drama.</p><div className="row"><Link className="btn" href="/book">Book a visit</Link><Link className="btn ghost" href="/grooming">See prices</Link></div></div>
         <NapToggle /><HeroScene />
       </section>
+      <PhotoRibbon ids={["ollie", "sheldon", "harold", "cali", "boots", "cookie", "percy", "rumble", "eric-and-alex", "lili", "pearl", "neelo", "storm", "kitty-girl"]} />
 
       <section className="sec" aria-labelledby="svc"><div className="wrap">
         <div className="head"><h2 id="svc">What does your cat need?</h2></div>

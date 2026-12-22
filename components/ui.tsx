@@ -71,6 +71,15 @@ export function Pic({ id, sizes = "(max-width: 700px) 60vw, 300px", caption = tr
 }
 export const PhotoStrip = ({ ids }: { ids: string[] }) => <div className="strip">{ids.map((id) => <Pic key={id} id={id} />)}</div>;
 
+/** A slim row of client photos that drifts from right to left. The second set only makes the loop seamless. */
+export function PhotoRibbon({ ids }: { ids: string[] }) {
+  return (
+    <section className="ribbon" aria-label="Cats Sarah has groomed"><div className="ribbon-track">
+      {[false, true].map((copy) => <ul key={String(copy)} aria-hidden={copy || undefined}>{ids.map((id) => { const p = photo(id); return <li key={id} style={{ aspectRatio: `${p.width} / ${p.height}` }}><Image {...p} alt={copy ? "" : p.alt} sizes="260px" /></li>; })}</ul>)}
+    </div></section>
+  );
+}
+
 export const Faq = ({ items }: { items: QA[] }) => (
   <div className="faq">{items.map((f) => <details key={f.q}><summary><h3>{f.q}</h3><Paw /></summary><p>{f.a}</p></details>)}</div>
 );

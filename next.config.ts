@@ -24,6 +24,7 @@ const config: NextConfig = {
     return [
       { source: "/:path*", headers: security },
       { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
+      { source: "/:path*", has: [{ type: "host", value: "(.*)\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] }, // Only the real domain belongs in search results.
     ];
   },
 };
