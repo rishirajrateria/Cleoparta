@@ -9,7 +9,7 @@ const body = Figtree({ subsets: ["latin"], variable: "--font-body", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Mobile Cat Grooming Toronto, at Home | Cleopawtra", template: "%s | Cleopawtra" },
+  title: { default: "Cat Grooming and Behaviour Help Toronto | Cleopawtra", template: "%s | Cleopawtra" },
   description: site.description,
   applicationName: site.name,
   formatDetection: { telephone: false },

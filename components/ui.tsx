@@ -36,7 +36,8 @@ export function Footer() {
       </div>
       <div className="wrap foot-grid">
         <div className="stack"><p className="foot-name">{site.name}</p><p className="muted">Cats-only grooming and behaviour help in Toronto homes since {site.founded}.</p><p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={site.instagram} rel="me">Instagram</a></p></div>
-        <nav aria-label="Services"><h2>Services</h2><ul><li><Link href="/grooming/lion-cut">Lion cuts</Link></li><li><Link href="/grooming/nail-trim">Nail trims</Link></li><li><Link href="/grooming/bath">Baths</Link></li><li><Link href="/grooming/mat-removal">Mat removal</Link></li><li><Link href="/behaviour-consults">Behaviour consults</Link></li></ul></nav>
+        <nav aria-label="Grooming"><h2>Grooming</h2><ul><li><Link href="/grooming/lion-cut">Lion cuts</Link></li><li><Link href="/grooming/nail-trim">Nail trims</Link></li><li><Link href="/grooming/bath">Baths</Link></li><li><Link href="/grooming/mat-removal">Mat removal</Link></li><li><Link href="/grooming">All grooming</Link></li></ul></nav>
+        <nav aria-label="Behaviour"><h2>Behaviour</h2><ul><li><Link href="/behaviour-consults/full-consult">Behaviour consults</Link></li><li><Link href="/behaviour-consults/grooming-desensitization">Learning to like grooming</Link></li><li><Link href="/behaviour-consults/new-cat">New cat sessions</Link></li><li><Link href="/behaviour-consults/senior-cat-care">Senior cats</Link></li></ul></nav>
         <nav aria-label="Good to know"><h2>Good to know</h2><ul><li><Link href="/service-area">Service area</Link></li><li><Link href="/policies">Policies</Link></li><li><Link href="/testimonials">Testimonials</Link></li><li><Link href="/recommendations">Vets and rescues</Link></li><li><Link href="/blog">Mewsings blog</Link></li></ul></nav>
       </div>
       <p className="wrap muted fine">Copyright {new Date().getFullYear()} {site.name}. Toronto, Ontario.</p>
